@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hafsa Younis — Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D0C0A;--bg2:#141310;--ink:#F0EDE8;--muted:#7A7570;
+  --accent:#C4603A;--accent2:#E8845C;--card:#1A1815;--border:#2A2724;
+  --serif:'DM Serif Display',serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cursor-ring{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(196,96,58,0.45);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body.ch #cursor{width:18px;height:18px;background:var(--accent2);}
+body.ch #cursor-ring{width:50px;height:50px;border-color:var(--accent);}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);}
+.o1{width:520px;height:520px;top:-120px;right:-120px;background:radial-gradient(circle,rgba(196,96,58,.1),transparent 70%);animation:orbf 20s ease-in-out infinite alternate;}
+.o2{width:420px;height:420px;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(196,96,58,.06),transparent 70%);animation:orbf 26s ease-in-out infinite alternate-reverse;}
+.o3{width:280px;height:280px;top:45%;left:35%;background:radial-gradient(circle,rgba(232,132,92,.04),transparent 70%);animation:orbf 32s ease-in-out infinite alternate;}
+@keyframes orbf{from{transform:translate(0,0) scale(1);}to{transform:translate(35px,28px) scale(1.07);}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;background:rgba(13,12,10,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .3s;}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;color:var(--ink);text-decoration:none;overflow:hidden;display:inline-block;position:relative;}
+.nav-logo .t1,.nav-logo .t2{display:block;transition:transform .35s cubic-bezier(.76,0,.24,1);}
+.nav-logo .t2{position:absolute;top:100%;left:0;color:var(--accent);}
+.nav-logo:hover .t1{transform:translateY(-100%);}
+.nav-logo:hover .t2{transform:translateY(-100%);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.73rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;position:relative;padding-bottom:2px;transition:color .25s;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px;}
+.ham span{width:22px;height:1.5px;background:var(--ink);display:block;transition:.3s;}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+.mmenu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(13,12,10,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:99;}
+.mmenu.open{display:block;}
+.mmenu a{display:block;padding:.75rem 0;font-size:.82rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s;}
+.mmenu a:last-child{border-bottom:none;}
+.mmenu a:hover{color:var(--ink);padding-left:.5rem;}
+
+/* SECTIONS */
+section{padding:6rem 2.5rem;max-width:900px;margin:0 auto;position:relative;z-index:2;}
+#hero{padding-top:130px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+
+/* HERO */
+.hero-eye{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;opacity:0;animation:fup .7s .2s forwards;}
+.hero-eye::before{content:'';display:block;width:0;height:1px;background:var(--accent);animation:grow .5s .6s forwards;}
+@keyframes grow{to{width:24px;}}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:1.8rem;opacity:0;animation:fup .8s .35s forwards;}
+h1 em{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;}
+.hsub{font-size:1.05rem;color:var(--muted);max-width:520px;margin-bottom:3rem;font-weight:300;line-height:1.8;opacity:0;animation:fup .8s .5s forwards;}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fup .8s .65s forwards;}
+.hscroll{position:absolute;bottom:3rem;left:2.5rem;display:flex;align-items:center;gap:.8rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fup .8s 1s forwards;}
+.sl{width:40px;height:1px;background:var(--muted);overflow:hidden;position:relative;}
+.sl::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--accent);animation:slp 2s 1.5s ease-in-out infinite;}
+@keyframes slp{0%{left:-100%;}100%{left:100%;}}
+@keyframes fup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+/* MARQUEE */
+.mq-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;position:relative;z-index:2;}
+.mq-track{display:flex;gap:3rem;width:max-content;animation:mq 24s linear infinite;}
+.mq-track:hover{animation-play-state:paused;}
+@keyframes mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.mq-item{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:1rem;}
+.mq-item::after{content:'·';color:var(--accent);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid rgba(240,237,232,.3);color:var(--ink);background:transparent;cursor:none;position:relative;overflow:hidden;transition:border-color .3s,color .3s;}
+.btn::before{content:'';position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .35s cubic-bezier(.76,0,.24,1);z-index:-1;}
+.btn:hover::before{transform:translateY(0);}
+.btn:hover{color:var(--bg);border-color:var(--ink);}
+.btn-f{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-f::before{background:var(--accent2);}
+.btn-f:hover{color:#fff;border-color:var(--accent2);}
+.btn svg{width:13px;height:13px;transition:transform .3s;}
+.btn:hover svg{transform:translate(3px,-3px);}
+
+/* EYEBROW */
+.ey{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;}
+.ey::before{content:'';display:block;width:20px;height:1px;background:var(--accent);}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12;margin-bottom:2.5rem;}
+
+.gsep{height:1px;background:linear-gradient(90deg,transparent,var(--border) 20%,var(--accent) 50%,var(--border) 80%,transparent);position:relative;z-index:2;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.rv.vis{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;}
+.ag p{color:var(--muted);font-weight:300;margin-bottom:1rem;line-height:1.8;}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.stat{padding:1.8rem 1.5rem;background:var(--card);position:relative;overflow:hidden;transition:background .3s;}
+.stat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,96,58,.09),transparent);opacity:0;transition:opacity .3s;}
+.stat:hover{background:#1e1c19;}
+.stat:hover::before{opacity:1;}
+.sn{font-family:var(--serif);font-size:2.8rem;line-height:1;background:linear-gradient(135deg,var(--ink),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.sl2{font-size:.68rem;color:var(--muted);margin-top:.5rem;text-transform:uppercase;letter-spacing:.08em;}
+
+/* SKILLS */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.sc{background:var(--card);padding:2rem 1.5rem;position:relative;overflow:hidden;transition:background .35s;}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.sc:hover{background:#1e1c19;}
+.sc:hover::after{transform:scaleX(1);}
+.scat{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.sc h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:1rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{font-size:.68rem;padding:.28rem .7rem;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.02);transition:all .25s;}
+.sc:hover .tag{border-color:rgba(196,96,58,.25);}
+.tag:hover{background:rgba(196,96,58,.12);color:var(--accent2);border-color:var(--accent);}
+
+/* EXPERIENCE */
+.el{display:flex;flex-direction:column;}
+.ei{padding:2.2rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:1.5rem;position:relative;transition:padding-left .3s;}
+.ei::before{content:'';position:absolute;left:-2.5rem;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s;}
+.ei:first-child{border-top:1px solid var(--border);}
+.ei:hover{padding-left:.8rem;}
+.ei:hover::before{opacity:1;}
+.er{font-family:var(--serif);font-size:1.2rem;margin-bottom:.2rem;}
+.ec{font-size:.78rem;color:var(--accent);font-weight:500;margin-bottom:.9rem;display:inline-flex;align-items:center;gap:.5rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pd 2s infinite;}
+@keyframes pd{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:.5;}}
+.ed{font-size:.72rem;color:var(--muted);text-align:right;white-space:nowrap;}
+.edesc{color:var(--muted);font-size:.85rem;font-weight:300;}
+.edesc li{margin-left:1rem;margin-bottom:.38rem;line-height:1.7;}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.pc{background:var(--card);padding:2rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;position:relative;overflow:hidden;transition:background .35s;}
+.pc::before{content:'';position:absolute;top:-50%;right:-50%;width:180%;height:180%;background:radial-gradient(circle,rgba(196,96,58,.08),transparent 60%);opacity:0;transition:opacity .5s,transform .5s;transform:scale(.8);}
+.pc:hover::before{opacity:1;transform:scale(1);}
+.pc:hover{background:#1a1815;}
+.pnum{position:absolute;top:1.2rem;right:1.2rem;font-family:var(--serif);font-size:2.8rem;color:rgba(255,255,255,.04);pointer-events:none;line-height:1;}
+.pt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.pc h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:.6rem;}
+.pc p{font-size:.8rem;color:var(--muted);font-weight:300;flex-grow:1;line-height:1.7;}
+.pl{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;position:relative;padding-bottom:2px;transition:color .25s;}
+.pl::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+.pl:hover{color:var(--accent);}
+.pl:hover::after{width:100%;}
+.pl svg{width:11px;height:11px;transition:transform .3s;}
+.pl:hover svg{transform:translate(3px,-3px);}
+
+/* CONTACT */
+.cbig{font-family:var(--serif);font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.1;margin-bottom:1.5rem;}
+.cbig a{text-decoration:none;background:linear-gradient(135deg,var(--ink) 40%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;background-position:0%;transition:background-position .5s;}
+.cbig a:hover{background-position:100%;}
+.clinks{display:flex;flex-direction:column;gap:1px;margin:2.5rem 0;background:var(--border);}
+.cl{display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);text-decoration:none;padding:1rem 1.2rem;background:var(--card);transition:all .3s;position:relative;overflow:hidden;}
+.cl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transition:transform .3s;}
+.cl:hover{background:#1a1815;color:var(--ink);padding-left:1.5rem;}
+.cl:hover::before{transform:scaleY(1);}
+.ci{width:34px;height:34px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:background .3s;}
+.cl:hover .ci{background:var(--accent);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto;font-size:.74rem;color:var(--muted);flex-wrap:wrap;gap:1rem;position:relative;z-index:2;}
+.fdot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;margin:0 .4rem;animation:pd 2s infinite;}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(13,12,10,.92);backdrop-filter:blur(10px);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.mo.open{display:flex;}
+.md{background:var(--bg2);border:1px solid var(--border);width:100%;max-width:680px;max-height:88vh;overflow-y:auto;padding:2.5rem;position:relative;animation:min .4s cubic-bezier(.22,1,.36,1);}
+@keyframes min{from{opacity:0;transform:translateY(20px) scale(.97);}to{opacity:1;transform:none;}}
+.mc{position:absolute;top:1rem;right:1rem;background:var(--border);border:none;cursor:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;border-radius:50%;transition:background .2s,color .2s;}
+.mc:hover{background:var(--accent);color:#fff;}
+.rn{font-family:var(--serif);font-size:2rem;margin-bottom:.2rem;}
+.rt{color:var(--accent);font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.rc{font-size:.76rem;color:var(--muted);margin-bottom:2rem;}
+.rs{margin-bottom:1.8rem;}
+.rs h4{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;border-bottom:1px solid var(--border);padding-bottom:.4rem;}
+.rs p,.rs li{font-size:.82rem;color:var(--muted);line-height:1.75;}
+.rs li{margin-left:1.2rem;margin-bottom:.25rem;}
+.rj{margin-bottom:1.2rem;}
+.rj strong{font-size:.88rem;color:var(--ink);}
+.rj span{font-size:.72rem;color:var(--muted);display:block;margin-bottom:.4rem;}
+
+/* RESPONSIVE */
+@media(max-width:768px){.sg{grid-template-columns:1fr 1fr;}.ag{grid-template-columns:1fr;gap:2.5rem;}}
+@media(max-width:640px){
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+  .ham{display:flex;}
+  section{padding:4rem 1.2rem;}
+  #hero{padding-top:100px;}
+  .pg{grid-template-columns:1fr;}
+  .sg{grid-template-columns:1fr;}
+  footer{flex-direction:column;align-items:flex-start;padding:1.5rem 1.2rem;}
+  .ei{grid-template-columns:1fr;}
+  .ed{text-align:left;}
+  .md{padding:1.5rem;}
+  #cursor,#cursor-ring{display:none;}
+  body{cursor:auto;}
+  .btn{cursor:pointer;}
+  .ham{cursor:pointer;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<nav id="nav">
+  <a class="nav-logo" href="#hero"><span class="t1">Hafsa Younis</span><span class="t2">Hafsa Younis</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" onclick="openR(event)">Resume</a></li>
+  </ul>
+  <button class="ham" id="ham" onclick="togM()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mmenu" id="mm">
+  <a href="#about" onclick="clsM()">About</a>
+  <a href="#skills" onclick="clsM()">Skills</a>
+  <a href="#experience" onclick="clsM()">Experience</a>
+  <a href="#projects" onclick="clsM()">Work</a>
+  <a href="#contact" onclick="clsM()">Contact</a>
+  <a href="#" onclick="openR(event);clsM()">Resume</a>
+</div>
+
+<section id="hero">
+  <p class="hero-eye">Social Media Manager &amp; Video Editor</p>
+  <h1>Crafting content<br>that <em>actually</em><br>gets noticed.</h1>
+  <p class="hsub">I manage social accounts, create short-form videos, and build brand strategies — with an eye for visual storytelling and clean execution.</p>
+  <div class="hbtns">
+    <a href="#projects" class="btn btn-f">View My Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg></a>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </div>
+  <div class="hscroll"><div class="sl"></div>Scroll to explore</div>
+</section>
+
+<div class="mq-wrap">
+  <div class="mq-track">
+    <span class="mq-item">Instagram Reels</span><span class="mq-item">CapCut Pro</span><span class="mq-item">DaVinci Resolve</span><span class="mq-item">Content Strategy</span><span class="mq-item">Brand Identity</span><span class="mq-item">Influencer Shoots</span><span class="mq-item">YouTube Shorts</span><span class="mq-item">Meta Business Suite</span><span class="mq-item">Visual Storytelling</span><span class="mq-item">TikTok Edits</span><span class="mq-item">Event Coverage</span><span class="mq-item">Google Analytics</span>
+    <span class="mq-item">Instagram Reels</span><span class="mq-item">CapCut Pro</span><span class="mq-item">DaVinci Resolve</span><span class="mq-item">Content Strategy</span><span class="mq-item">Brand Identity</span><span class="mq-item">Influencer Shoots</span><span class="mq-item">YouTube Shorts</span><span class="mq-item">Meta Business Suite</span><span class="mq-item">Visual Storytelling</span><span class="mq-item">TikTok Edits</span><span class="mq-item">Event Coverage</span><span class="mq-item">Google Analytics</span>
+  </div>
+</div>
+
+<section id="about">
+  <p class="ey rv">About</p>
+  <div class="ag">
+    <div class="rv d1">
+      <h2>Creative by instinct.<br>Strategic by practice.</h2>
+      <p>I'm Hafsa — a social media manager and video editor studying Cyber Security at NUTECH, Pakistan. I combine a technical mindset with a visual eye to create content that genuinely connects.</p>
+      <p>I've worked with models, micro-influencers, and university societies — handling everything from shoot direction to publishing schedules, using CapCut Pro, DaVinci Resolve, and Meta Business Suite.</p>
+      <p>Urdu &amp; English fluent · Based in Pakistan · Open to remote opportunities worldwide.</p>
+      <div style="margin-top:2rem;"><a href="#" onclick="openR(event)" class="btn">View Full Resume</a></div>
+    </div>
+    <div class="rv d2">
+      <div class="astats">
+        <div class="stat"><div class="sn" data-count="3">0</div><div class="sl2">Years Creating</div></div>
+        <div class="stat"><div class="sn" data-count="10">0</div><div class="sl2">Accounts Managed</div></div>
+        <div class="stat"><div class="sn" data-count="5">0</div><div class="sl2">Tools Mastered</div></div>
+        <div class="stat"><div class="sn" data-count="3">0</div><div class="sl2">Roles &amp; Clients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gsep"></div>
+
+<section id="skills">
+  <p class="ey rv">Skills &amp; Tools</p>
+  <h2 class="rv d1">What I bring to the table.</h2>
+  <div class="sg">
+    <div class="sc rv d1"><div class="scat">Editing</div><h3>Video &amp; Reels</h3><div class="tags"><span class="tag">CapCut Pro</span><span class="tag">DaVinci Resolve</span><span class="tag">Short-form Editing</span><span class="tag">Subtitles</span><span class="tag">Transitions</span><span class="tag">Music Sync</span></div></div>
+    <div class="sc rv d2"><div class="scat">Design</div><h3>Visual Content</h3><div class="tags"><span class="tag">Canva</span><span class="tag">Adobe Illustrator</span><span class="tag">Layout Design</span><span class="tag">Brand Consistency</span></div></div>
+    <div class="sc rv d3"><div class="scat">Strategy</div><h3>Social Media</h3><div class="tags"><span class="tag">Instagram</span><span class="tag">TikTok-style</span><span class="tag">YouTube Shorts</span><span class="tag">Content Calendars</span><span class="tag">Captions &amp; Hashtags</span><span class="tag">Meta Business Suite</span></div></div>
+    <div class="sc rv d1"><div class="scat">Analytics</div><h3>SEO &amp; Data</h3><div class="tags"><span class="tag">Google Analytics</span><span class="tag">Google Trends</span><span class="tag">Search Console</span><span class="tag">Keyword Research</span><span class="tag">Hashtag Research</span></div></div>
+    <div class="sc rv d2"><div class="scat">Production</div><h3>Photography &amp; Video</h3><div class="tags"><span class="tag">Photography</span><span class="tag">Videography</span><span class="tag">Content Direction</span><span class="tag">Influencer Shoots</span><span class="tag">Event Coverage</span></div></div>
+    <div class="sc rv d3"><div class="scat">Workflow</div><h3>Tools &amp; Platforms</h3><div class="tags"><span class="tag">Notion</span><span class="tag">Trello</span><span class="tag">YouTube Studio</span><span class="tag">Google Drive</span><span class="tag">Scheduling</span></div></div>
+  </div>
+</section>
+
+<div class="gsep"></div>
+
+<section id="experience">
+  <p class="ey rv">Experience</p>
+  <h2 class="rv d1">Where I've worked.</h2>
+  <div class="el">
+    <div class="ei rv">
+      <div><div class="er">Social Media Manager</div><div class="ec"><span class="dot"></span>Adrak Digital</div><ul class="edesc"><li>Managed multiple client accounts with different brand styles and content needs.</li><li>Planned posts, reels, stories, captions, and content calendars.</li><li>Edited short-form videos using CapCut Pro and DaVinci Resolve.</li><li>Worked as on-set photographer and videographer for micro-influencers.</li></ul></div>
+      <div class="ed">Mar 2026 – Jun 2026</div>
+    </div>
+    <div class="ei rv d1">
+      <div><div class="er">Photographer &amp; Videographer</div><div class="ec"><span class="dot"></span>Freelance / Independent</div><ul class="edesc"><li>Captured and edited content for models, influencers, and brand pages.</li><li>Delivered reels with precise pacing, transitions, subtitles, and music sync.</li><li>Assisted creators with content direction, framing, and posing guidance.</li></ul></div>
+      <div class="ed">2025 – Present</div>
+    </div>
+    <div class="ei rv d2">
+      <div><div class="er">Media Secretary</div><div class="ec"><span class="dot"></span>Adventure Club, NUTECH</div><ul class="edesc"><li>Managed media coverage for university trips, events, and society activities.</li><li>Maintained consistent visual identity across all announcements and event posts.</li><li>Coordinated with team for timely content publishing.</li></ul></div>
+      <div class="ed">2025 – 2026</div>
+    </div>
+  </div>
+</section>
+
+<div class="gsep"></div>
+
+<section id="projects">
+  <p class="ey rv">Work &amp; Projects</p>
+  <h2 class="rv d1">Content I've created.</h2>
+  <p class="rv d2" style="color:var(--muted);font-weight:300;margin-bottom:2rem;font-size:.86rem;"</p>
+  <div class="pg">
+    <div class="pc rv d1"><div class="pnum">01</div><div><div class="pt">Instagram Reels · Adrak Digital</div><h3>Brand Identity &amp; SEO Posts</h3><p>Promotional videos/posts edited for client Instagram pages — hooks, captions, transitions for maximum engagement.</p></div><a href="https://www.instagram.com/adrak.digital?igsh=MWlsaHdoemVsZ3VyeQ==" class="pl" target="_blank">View on Instagram <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg></a></div>
+    <div class="pc rv d2"><div class="pnum">02</div><div><div class="pt">Account Management</div><h3>Interactive &amp; Active Reach</h3><p>Planned and created engaging content for accounts with no active engagement to absolute active interacting audience resulting in many sales</p></div><a href="https://www.instagram.com/cybers_24?igsh=dTF6aDkzbTJhcmVn" class="pl" target="_blank">View Gallery <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg></a></div>
+    <div class="pc rv d1"><div class="pnum">03</div><div><div class="pt">Video Editor</div><h3>Fiverr - Upwork</h3><p>Edited Long form as well as short form content as freelance work creating craft clients love</p></div><a href="https://youtube.com/video/CNeRYJbYcLU/edit" class="pl" target="_blank">View Reels <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg></a></div>
+    <div class="pc rv d2"><div class="pnum">04</div><div><div class="pt">Youtube Channel Long Form - Short Form Editing</div><h3>Cross-platform Edits</h3><p>Content formatted for YouTube Shorts and TikTok feeds — pacing, subtitles, and aspect ratios optimised per platform.</p></div><a href="https://www.youtube.com/@TheHopefulMomin" class="pl" target="_blank">View on YouTube <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg></a></div>
+
+    <div class="pc rv d4" style="opacity:.38;pointer-events:none;"><div class="pnum">06</div><div><div class="pt">Add More</div><h3>Your Next Project</h3><p>Replace this with a campaign, reel series, brand collaboration, or personal creative shoot.</p></div><span class="pl">Coming Soon</span></div>
+  </div>
+</section>
+
+<div class="gsep"></div>
+
+<section id="contact">
+  <p class="ey rv">Contact</p>
+  <div class="cbig rv d1">Want to work<br>together? <a href="mailto:hafsahyounis13@gmail.com">Let's talk.</a></div>
+  <p class="rv d2" style="color:var(--muted);font-weight:300;max-width:440px;">Open to internships, freelance projects, and creative collabs — especially where content strategy meets visual storytelling.</p>
+  <div class="clinks rv d3">
+    <a href="mailto:hafsahyounis13@gmail.com" class="cl"><span class="ci">✉</span>hafsahyounis13@gmail.com</a>
+    <a href="tel:+923297908730" class="cl"><span class="ci">✆</span>0329-7908730</a>
+    <a href="https://github.com/ha4saah" target="_blank" class="cl"><span class="ci">⌥</span>github.com/ha4saah</a>
+  </div>
+  <div class="rv d4" style="display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="mailto:hafsahyounis13@gmail.com" class="btn btn-f">Send an Email</a>
+    <a href="#" onclick="openR(event)" class="btn">View Resume</a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Hafsa Younis</span>
+  <span>SMM &amp; Video Editor<span class="fdot"></span>Pakistan</span>
+</footer>
+
+<div class="mo" id="mo" onclick="closeBg(event)">
+  <div class="md">
+    <button class="mc" onclick="closeR()">&#x2715;</button>
+    <div class="rn">Hafsa Younis</div>
+    <div class="rt">Social Media Manager — Video Editor</div>
+    <div class="rc">hafsahyounis13@gmail.com &middot; 0329-7908730 &middot; github.com/ha4saah</div>
+    <div class="rs"><h4>Profile</h4><p>Creative and motivated Social Media Manager and Video Editor with hands-on experience managing digital accounts, creating short-form content, editing reels, and supporting photography/videography shoots for models, influencers, and university events. Skilled in content planning, visual storytelling, captions, hashtags, and brand-focused social media presentation.</p></div>
+    <div class="rs"><h4>Experience</h4>
+      <div class="rj"><strong>Social Media Manager — Adrak Digital</strong><span>March 2026 – June 2026</span><ul><li>Managed multiple accounts with different brand styles and content needs.</li><li>Planned posts, reels, stories, captions, hashtags, and content calendars.</li><li>Edited short-form videos using CapCut Pro and DaVinci Resolve.</li><li>Worked as photographer and videographer for micro-influencers under 10K.</li></ul></div>
+      <div class="rj"><strong>Video Editor — Freelance</strong><span>2025 – Present</span><ul><li>Edited short-form videos and also long-form for various platforms.</li><li>Created platform-ready content for Instagram, TikTok-style, and YouTube Shorts.</li></ul></div>
+      <div class="rj"><strong>Media Secretary — Adventure Club, NUTECH</strong><span>2025 – 2026</span><ul><li>Managed media for university trips, events, and student engagement.</li><li>Maintained consistent visual identity for announcements and social updates.</li></ul></div>
+    </div>
+    <div class="rs"><h4>Education</h4>
+      <div class="rj"><strong>BSc Cyber Security — NUTECH, Pakistan</strong><span>2024 – Present</span></div>
+      <div class="rj"><strong>Intermediate in CS — Army Public School, Gujranwala</strong><span>2023 – 2024</span></div>
+    </div>
+    <div class="rs"><h4>Skills</h4><p><strong>Editing:</strong> CapCut Pro, DaVinci Resolve, reel editing, subtitles, transitions, music sync<br><strong>Design:</strong> Canva, Adobe Illustrator, layout design, visual consistency<br><strong>Social Media:</strong> Instagram, content calendars, captions, hashtags, engagement posting<br><strong>Analytics:</strong> Google Analytics, Google Trends, Search Console, keyword research<br><strong>Tools:</strong> Meta Business Suite, YouTube Studio, Notion, Trello, Google Drive</p></div>
+    <div style="margin-top:2rem;"><a href="#" onclick="closeR()" class="btn">Close</a></div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.sc,.pc,.stat,.cl,.tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+// NAV
+window.addEventListener('scroll',()=>{document.getElementById('nav').style.background=scrollY>40?'rgba(13,12,10,.95)':'rgba(13,12,10,.75)';});
+function togM(){document.getElementById('mm').classList.toggle('open');document.getElementById('ham').classList.toggle('open');}
+function clsM(){document.getElementById('mm').classList.remove('open');document.getElementById('ham').classList.remove('open');}
+
+// MODAL
+function openR(e){e.preventDefault();document.getElementById('mo').classList.add('open');document.body.style.overflow='hidden';}
+function closeR(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+function closeBg(e){if(e.target===document.getElementById('mo'))closeR();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeR();});
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');io.unobserve(en.target);}});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// COUNT UP
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target,t=parseInt(el.dataset.count);
+      let v=0;
+      const s=()=>{v+=1;el.textContent=v<t?v:t+'+';if(v<t)requestAnimationFrame(s);};
+      s();co.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// 3D TILT
+document.querySelectorAll('.pc,.sc,.stat').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(6px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.transition='transform .5s ease';setTimeout(()=>card.style.transition='',500);});
+});
+
+// MAGNETIC BUTTONS
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`;});
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+// HERO PARALLAX
+window.addEventListener('scroll',()=>{
+  const y=scrollY;
+  const h=document.querySelector('#hero h1');
+  const s=document.querySelector('.hsub');
+  if(h){h.style.transform=`translateY(${y*.12}px)`;h.style.opacity=1-y/500;}
+  if(s){s.style.transform=`translateY(${y*.07}px)`;}
+});
+</script>
+</body>
+</html>
